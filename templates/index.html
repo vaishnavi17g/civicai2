@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Report it. We'll route it.</h1>
+<p>Upload a photo, drop a pin, and our AI categorizes the issue, sets its priority and sends it to the right department.</p>
+<a class="btn light" href="/report">Report an Issue</a> <a class="btn" style="background:#ffffff33" href="/track">Track a Complaint</a></section>
+<div class="grid g4">
+<div class="card stat"><b>{{ stats.total }}</b><span>Total complaints</span></div>
+<div class="card stat"><b>{{ stats.progress }}</b><span>In progress</span></div>
+<div class="card stat"><b>{{ stats.resolved }}</b><span>Resolved</span></div>
+<div class="card stat"><b>{{ stats.high }}</b><span>Open high priority</span></div></div>
+<h2>How it works</h2>
+<div class="grid g4" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+{% for t in ["Citizen reports with photo & location","Backend validates the data","AI classifies & predicts priority","Assigned to the relevant department","Citizen gets status updates"] %}
+<div class="card step"><i>{{ loop.index }}</i><div>{{ t }}</div></div>{% endfor %}</div>
+<h2>Recent complaints</h2>
+{% if recent %}<div class="wrap"><table><tr><th>ID</th><th>Category</th><th>Priority</th><th>Status</th><th>Reported</th></tr>
+{% for c in recent %}<tr><td><a href="/track/{{ c.code }}">{{ c.code }}</a></td><td>{{ c.category }}</td><td><span class="badge {{ c.priority }}">{{ c.priority }}</span></td><td><span class="badge st {{ c.status }}">{{ c.status }}</span></td><td>{{ c.created_at }}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="card">No complaints yet. <a href="/report">Be the first to report one.</a></div>{% endif %}
+{% endblock %}

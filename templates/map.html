@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Issue Map{% endblock %}{% block body %}
+<h2 style="margin-top:0">Live issue map</h2><div id="bigmap"></div>
+<p><span class="badge High">High</span> <span class="badge Medium">Medium</span> <span class="badge Low">Low</span> (resolved issues are grey)</p>{% endblock %}
+{% block scripts %}<script>
+const map=L.map('bigmap').setView([12.9716,77.5946],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+const col={High:'#d93025',Medium:'#e8a200',Low:'#1e8e3e'};const pts=[];
+fetch('/api/complaints').then(r=>r.json()).then(d=>{d.forEach(c=>{
+ const color=c.status==='Resolved'?'#888':col[c.priority];pts.push([c.lat,c.lng]);
+ L.circleMarker([c.lat,c.lng],{radius:9,color,fillColor:color,fillOpacity:.7}).addTo(map)
+  .bindPopup('<b>'+c.category+'</b><br>'+c.priority+' · '+c.status+'<br><a href="/track/'+c.code+'">'+c.code+'</a>')});
+ if(pts.length)map.fitBounds(pts,{padding:[40,40],maxZoom:15})});
+</script>{% endblock %}

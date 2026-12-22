@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Track{% endblock %}{% block body %}
+<h2 style="margin-top:0">Track your complaint</h2>
+<form class="card" method="post" action="/track" style="display:flex;gap:10px"><input name="code" placeholder="Enter complaint ID e.g. CIV-1A2B3C" value="{{ c.code if c else '' }}"><button class="btn">Track</button></form>
+{% if c %}<div class="card" style="margin-top:16px"><h3 style="margin-top:0">{{ c.code }} · {{ c.category }}
+<span class="badge {{ c.priority }}">{{ c.priority }}</span></h3>
+<div class="bar">{% for s in statuses %}<div class="{{ 'on' if statuses.index(s) <= statuses.index(c.status) }}">{{ s }}</div>{% endfor %}</div>
+<p>{{ c.description }}</p>
+<p><small>Department: <b>{{ c.department }}</b> · AI confidence: {{ (c.confidence*100)|int }}% · {{ c.address or 'No address given' }}<br>Reported {{ c.created_at }} · Updated {{ c.updated_at }}</small></p>
+{% if c.image %}<img class="proof" src="/static/uploads/{{ c.image }}" alt="Issue photo">{% endif %}
+<h4>Notifications</h4><ul class="tl">{% for n in notes %}<li>{{ n.message }}<br><small>{{ n.created_at }}</small></li>{% endfor %}</ul></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}CivicAI{% endblock %} – Smart Civic Issue Management</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head><body>
+<header><div class="in"><a class="brand" href="/">🏙️ CivicAI</a>
+<nav><a href="/">Home</a><a href="/report">Report Issue</a><a href="/track">Track</a><a href="/map">Issue Map</a>
+{% if session.admin %}<a href="/admin">Dashboard</a><a href="/admin/logout">Logout</a>{% else %}<a href="/admin/login">Admin</a>{% endif %}</nav></div></header>
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main>
+<footer>CivicAI – AI-Powered Smart Civic Issue Management System · Dept. of ISE, SJCIT</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>{% block scripts %}{% endblock %}
+</body></html>

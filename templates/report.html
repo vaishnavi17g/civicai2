@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Report Issue{% endblock %}{% block body %}
+<h2 style="margin-top:0">Report a civic issue</h2>
+<form class="card" method="post" enctype="multipart/form-data">
+<div class="grid g2"><div><label>Your name (optional)</label><input name="name"></div><div><label>Email (optional)</label><input type="email" name="email"></div></div>
+<label>Describe the issue *</label><textarea id="desc" name="description" required minlength="10" placeholder="e.g. Deep pothole near the school gate, risk of accidents"></textarea>
+<div class="ai" id="ai"></div>
+<label>Photo (JPG/PNG/WEBP, max 8 MB)</label><input type="file" name="image" accept="image/*">
+<label>Location – click the map to drop a pin</label><div id="pick"></div>
+<div style="margin:8px 0"><button type="button" class="btn sm" id="loc">📍 Use my location</button></div>
+<input type="hidden" name="lat" id="lat"><input type="hidden" name="lng" id="lng">
+<label>Address / landmark</label><input name="address">
+<p><button class="btn">Submit complaint</button></p></form>{% endblock %}
+{% block scripts %}<script>
+const map=L.map('pick').setView([12.9716,77.5946],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+let m;function setPin(la,ln){if(m)m.setLatLng([la,ln]);else m=L.marker([la,ln]).addTo(map);lat.value=la;lng.value=ln}
+map.on('click',e=>setPin(e.latlng.lat,e.latlng.lng));
+loc.onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{setPin(p.coords.latitude,p.coords.longitude);map.setView([p.coords.latitude,p.coords.longitude],16)},()=>alert('Location permission denied')):alert('Geolocation not supported');
+let t;desc.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(async()=>{
+ if(desc.value.length<8){ai.style.display='none';return}
+ const r=await(await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({description:desc.value})})).json();
+ ai.style.display='block';ai.innerHTML='🤖 <b>AI suggestion:</b> '+r.category+' · <span class="badge '+r.priority+'">'+r.priority+'</span> priority → '+r.department},400)});
+</script>{% endblock %}

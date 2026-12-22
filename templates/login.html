@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Admin Login{% endblock %}{% block body %}
+<form class="card" method="post" style="max-width:380px;margin:30px auto"><h2 style="margin-top:0">Admin login</h2>
+<label>Username</label><input name="username" required><label>Password</label><input type="password" name="password" required>
+<p><button class="btn">Login</button></p><small>Default: admin / admin123 (change via env vars)</small></form>{% endblock %}
