@@ -1,3 +1,9 @@
+"Python" (https://img.shields.io/badge/Python-3.x-blue)
+"Flask" (https://img.shields.io/badge/Flask-Backend-black)
+"HTML" (https://img.shields.io/badge/HTML-Frontend-orange)
+"CSS" (https://img.shields.io/badge/CSS-Styling-blue)
+"JavaScript" (https://img.shields.io/badge/JavaScript-Frontend-yellow)
+"GitHub" (https://img.shields.io/badge/Version_Control-GitHub-black)
 CivicAI – AI-Powered Smart Civic Issue Management System
 
 📌 About the Project
@@ -44,6 +50,22 @@ The system uses AI-based issue classification and priority assignment to support
 5. The issue is displayed on the admin dashboard.
 6. Authorities update the complaint status.
 7. Citizens track the progress.
+   
+📁 Repository Structure
+
+CivicAI/
+├── docs/
+│   ├── PROJECT_DOCUMENTATION.md
+│   └── screenshots/
+├── tests/
+│   └── TESTING.md
+├── static/
+├── templates/
+├── uploads/
+├── app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
 
 📂 Project Structure
 
